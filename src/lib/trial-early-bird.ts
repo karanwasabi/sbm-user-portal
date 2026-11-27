@@ -1,5 +1,5 @@
-/** Matches backend TrialEarlyBirdCutoffIST (29 Nov 2026 00:00 Asia/Kolkata). */
-const EARLY_BIRD_CUTOFF_UTC_MS = Date.parse('2026-11-28T18:30:00.000Z');
+/** Matches backend TrialEarlyBirdCutoffIST (3 Dec 2026 00:00 Asia/Kolkata). */
+const EARLY_BIRD_CUTOFF_UTC_MS = Date.parse('2026-12-02T18:30:00.000Z');
 
 export function isTrialEarlyBirdActive(now: Date = new Date()): boolean {
   return now.getTime() < EARLY_BIRD_CUTOFF_UTC_MS;

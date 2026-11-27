@@ -68,14 +68,14 @@ export default function RegisterPage() {
           <div className="flex min-h-6 items-start justify-end">
             {prices.earlyBird ? (
               <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
-                Early bird until 28 Nov
+                Early bird until 2 Dec
               </span>
             ) : (
               <span
                 aria-hidden
                 className="invisible rounded-full px-3 py-1 text-[10px] font-bold tracking-wide uppercase"
               >
-                Early bird until 28 Nov
+                Early bird until 2 Dec
               </span>
             )}
           </div>
@@ -124,7 +124,7 @@ export default function RegisterPage() {
             </p>
             {prices.earlyBird ? (
               <p className="mt-2 text-sm text-slate-500">
-                ₹18,000 after 28 Nov · vs {prices.prepaidCompareMonthlyLabel} month-by-month
+                ₹18,000 after 2 Dec · vs {prices.prepaidCompareMonthlyLabel} month-by-month
               </p>
             ) : null}
             <div className="mt-5" onClick={handleProgramClick}>
