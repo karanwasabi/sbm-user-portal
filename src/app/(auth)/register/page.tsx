@@ -92,6 +92,9 @@ export default function RegisterPage() {
               ) : null}{' '}
               <span className="text-xl font-medium text-slate-700">+ taxes</span>
             </p>
+            {prices.monthlyDiscountLabel ? (
+              <p className="mt-2 text-sm font-semibold text-success">{prices.monthlyDiscountLabel}</p>
+            ) : null}
             <div className="mt-5" onClick={handleTrialClick}>
               <Button href="/enroll/monthly" variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
                 Register for Monthly
@@ -122,11 +125,10 @@ export default function RegisterPage() {
               ) : null}{' '}
               <span className="text-xl font-medium text-slate-700">+ taxes</span>
             </p>
-            {prices.earlyBird ? (
-              <p className="mt-2 text-sm text-slate-500">
-                ₹18,000 after 2 Dec · vs {prices.prepaidCompareMonthlyLabel} month-by-month
-              </p>
+            {prices.prepaidDiscountLabel ? (
+              <p className="mt-2 text-sm font-semibold text-success">{prices.prepaidDiscountLabel}</p>
             ) : null}
+            {prices.earlyBird ? <p className="mt-1 text-sm text-slate-500">₹18,000 after 2 Dec</p> : null}
             <div className="mt-5" onClick={handleProgramClick}>
               <Button href="/enroll" variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
                 Register for the 3 Month Program

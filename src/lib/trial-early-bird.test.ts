@@ -12,8 +12,10 @@ describe('trial early bird', () => {
     expect(copy.earlyBird).toBe(true);
     expect(copy.monthlyChargedLabel).toBe('₹6,000');
     expect(copy.monthlyStrikeLabel).toBe('₹7,000');
+    expect(copy.monthlyDiscountLabel).toBe('Early bird · 14% off');
     expect(copy.prepaidChargedLabel).toBe('₹15,000');
-    expect(copy.prepaidStrikeLabel).toBe('₹18,000');
+    expect(copy.prepaidStrikeLabel).toBe('₹21,000');
+    expect(copy.prepaidDiscountLabel).toBe('Early bird · 29% off');
   });
 
   it('shows regular register copy after cutoff', () => {
@@ -21,7 +23,9 @@ describe('trial early bird', () => {
     expect(copy.earlyBird).toBe(false);
     expect(copy.monthlyChargedLabel).toBe('₹7,000');
     expect(copy.monthlyStrikeLabel).toBeNull();
+    expect(copy.monthlyDiscountLabel).toBeNull();
     expect(copy.prepaidChargedLabel).toBe('₹18,000');
     expect(copy.prepaidStrikeLabel).toBe('₹21,000');
+    expect(copy.prepaidDiscountLabel).toBe('14% off');
   });
 });

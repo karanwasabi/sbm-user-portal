@@ -13,6 +13,7 @@ export type TrialQuote = {
   monthly_gst_paise: number;
   monthly_total_paise: number;
   promo_code?: string;
+  discount_label?: string;
 };
 
 export type TrialCheckoutPreview = {

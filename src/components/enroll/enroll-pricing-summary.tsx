@@ -27,11 +27,26 @@ export function enrollProgramLabel(product: TrialProduct): string {
   return product === 'trial_1m' ? 'monthly' : '3 months';
 }
 
+function discountPercentLabel(basePaise: number, discountPaise: number): number | null {
+  if (basePaise <= 0 || discountPaise <= 0) return null;
+  return Math.round((discountPaise / basePaise) * 100);
+}
+
 export function EnrollPricingSummary({ product, quote, startsOn, shortStartDate }: EnrollPricingSummaryProps) {
   const isDomestic = quote.pricing_region === 'domestic';
   const showGst = isDomestic;
   const hasDiscount = (quote.discount_paise ?? 0) > 0;
   const discountedBasePaise = quote.base_paise - (quote.discount_paise ?? 0);
+  const discountPercent = hasDiscount ? discountPercentLabel(quote.base_paise, quote.discount_paise ?? 0) : null;
+  const discountTitle = quote.discount_label
+    ? quote.discount_label
+    : quote.promo_code
+      ? discountPercent
+        ? `Discount (${quote.promo_code} · ${discountPercent}% off)`
+        : `Discount (${quote.promo_code})`
+      : discountPercent
+        ? `Discount (${discountPercent}% off)`
+        : 'Discount';
   const showBreakdown = showGst || hasDiscount;
   const detailLineClass = 'text-sm font-medium text-slate-500';
 
@@ -81,7 +96,7 @@ export function EnrollPricingSummary({ product, quote, startsOn, shortStartDate 
             </div>
             {hasDiscount ? (
               <div className="flex items-baseline justify-between gap-4 text-success">
-                <dt>{quote.promo_code ? `Discount (${quote.promo_code})` : 'Discount'}</dt>
+                <dt>{discountTitle}</dt>
                 <dd className="font-semibold">−{formatInrFromPaise(quote.discount_paise ?? 0)}</dd>
               </div>
             ) : null}
