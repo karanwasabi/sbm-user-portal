@@ -13,12 +13,46 @@ export type UtmAttribution = {
   fbclid?: string;
   /** Unix seconds when fbclid was first observed (for Meta fbc synthesis). */
   meta_click_time?: number;
+  /** First-touch external document.referrer (not same-site). */
+  http_referrer?: string;
+  /** First-touch pathname + search at capture time. */
+  landing_page?: string;
 };
 
 function normalizeAttributionValue(value: string | null): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim();
   return trimmed ? trimmed : undefined;
+}
+
+function isInternalHost(host: string): boolean {
+  const h = host.toLowerCase();
+  return (
+    h === 'localhost' ||
+    h.endsWith('.localhost') ||
+    h.endsWith('.local') ||
+    h === 'slowburnmethod.in' ||
+    h.endsWith('.slowburnmethod.in')
+  );
+}
+
+/** External document.referrer only; omit same-site / empty. */
+function captureExternalReferrer(): string | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const raw = normalizeAttributionValue(document.referrer || null);
+  if (!raw) return undefined;
+  try {
+    const ref = new URL(raw);
+    if (isInternalHost(ref.hostname)) return undefined;
+    return raw;
+  } catch {
+    return undefined;
+  }
+}
+
+function captureLandingPage(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  return normalizeAttributionValue(`${window.location.pathname}${window.location.search}`);
 }
 
 function parseUtmCookie(value?: string): UtmAttribution | null {
@@ -37,6 +71,8 @@ function parseUtmCookie(value?: string): UtmAttribution | null {
       fbclid: normalizeAttributionValue(parsed.fbclid ?? null),
       meta_click_time:
         typeof parsed.meta_click_time === 'number' && parsed.meta_click_time > 0 ? parsed.meta_click_time : undefined,
+      http_referrer: normalizeAttributionValue(parsed.http_referrer ?? null),
+      landing_page: normalizeAttributionValue(parsed.landing_page ?? null),
     };
     return hasAnyAttribution(merged) ? merged : null;
   } catch {
@@ -55,7 +91,9 @@ function hasAnyAttribution(value: UtmAttribution | null): value is UtmAttributio
       value.gclid ||
       value.gbraid ||
       value.wbraid ||
-      value.fbclid)
+      value.fbclid ||
+      value.http_referrer ||
+      value.landing_page)
   );
 }
 
@@ -125,6 +163,8 @@ export function captureUtmAttributionFromLocation(): UtmAttribution | null {
     wbraid: existing?.wbraid ?? fromUrl.wbraid,
     fbclid: existing?.fbclid ?? urlFbclid,
     meta_click_time: existing?.meta_click_time ?? (urlFbclid ? Math.floor(Date.now() / 1000) : undefined),
+    http_referrer: existing?.http_referrer ?? captureExternalReferrer(),
+    landing_page: existing?.landing_page ?? captureLandingPage(),
   };
 
   if (!hasAnyAttribution(merged)) {

@@ -28,6 +28,8 @@ export type RegisterStartInput = {
   gbraid?: string;
   wbraid?: string;
   fbclid?: string;
+  http_referrer?: string;
+  landing_page?: string;
 };
 
 export type RegisterVerifyState = {

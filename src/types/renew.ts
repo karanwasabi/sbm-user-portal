@@ -88,6 +88,8 @@ export type RenewCheckoutStartRequest = {
   fbclid?: string;
   fbp?: string;
   fbc?: string;
+  http_referrer?: string;
+  landing_page?: string;
 };
 
 export type RenewCheckoutStartResponse = {
