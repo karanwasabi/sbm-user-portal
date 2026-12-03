@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { isTrialEarlyBirdActive, registerTrialPriceCopy } from './trial-early-bird';
 
 describe('trial early bird', () => {
-  it('is active through end of 2 Dec IST', () => {
-    expect(isTrialEarlyBirdActive(new Date('2026-12-02T18:29:59.000Z'))).toBe(true);
-    expect(isTrialEarlyBirdActive(new Date('2026-12-02T18:30:00.000Z'))).toBe(false);
+  it('stays active until further notice', () => {
+    expect(isTrialEarlyBirdActive(new Date('2026-12-03T12:00:00.000Z'))).toBe(true);
+    expect(isTrialEarlyBirdActive(new Date('2098-12-31T18:29:59.000Z'))).toBe(true);
+    expect(isTrialEarlyBirdActive(new Date('2098-12-31T18:30:00.000Z'))).toBe(false);
   });
 
-  it('shows early-bird register copy before cutoff', () => {
-    const copy = registerTrialPriceCopy(new Date('2026-12-01T00:00:00.000Z'));
+  it('shows early-bird register copy while active', () => {
+    const copy = registerTrialPriceCopy(new Date('2026-12-03T12:00:00.000Z'));
     expect(copy.earlyBird).toBe(true);
     expect(copy.monthlyChargedLabel).toBe('₹6,000');
     expect(copy.monthlyStrikeLabel).toBe('₹7,000');
@@ -19,7 +20,7 @@ describe('trial early bird', () => {
   });
 
   it('shows regular register copy after cutoff', () => {
-    const copy = registerTrialPriceCopy(new Date('2026-12-02T18:30:00.000Z'));
+    const copy = registerTrialPriceCopy(new Date('2098-12-31T18:30:00.000Z'));
     expect(copy.earlyBird).toBe(false);
     expect(copy.monthlyChargedLabel).toBe('₹7,000');
     expect(copy.monthlyStrikeLabel).toBeNull();
