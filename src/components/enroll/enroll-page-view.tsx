@@ -152,7 +152,7 @@ export function EnrollPageView({
         setCohortOptions(data.cohorts);
       } catch {
         if (!cancelled) {
-          setCohortOptions([{ starts_on: DEFAULT_PUBLIC_TRIAL_STARTS, name: 'Dec 2026' }]);
+          setCohortOptions([{ starts_on: DEFAULT_PUBLIC_TRIAL_STARTS, name: 'Jan 2027' }]);
         }
       }
     })();
@@ -196,7 +196,7 @@ export function EnrollPageView({
 
   const cohortSelectOptions = useMemo(
     () =>
-      (cohortOptions.length > 0 ? cohortOptions : [{ starts_on: DEFAULT_PUBLIC_TRIAL_STARTS, name: 'Dec 2026' }]).map(
+      (cohortOptions.length > 0 ? cohortOptions : [{ starts_on: DEFAULT_PUBLIC_TRIAL_STARTS, name: 'Jan 2027' }]).map(
         (cohort) => ({
           value: cohort.starts_on,
           label: lateNov16 ? LATE_NOV16_COHORT_LABEL : publicTrialCohortLabel(cohort.starts_on),
