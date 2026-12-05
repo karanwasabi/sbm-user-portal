@@ -7,13 +7,13 @@ describe('trial early bird', () => {
     expect(isTrialEarlyBirdActive(new Date('2026-12-04T20:30:00.000Z'))).toBe(false);
   });
 
-  it('always shows ₹6,000 / ₹18,000 register copy', () => {
+  it('always shows ₹7,000 / ₹18,000 register copy', () => {
     for (const when of [new Date('2026-12-03T12:00:00.000Z'), new Date('2026-12-04T20:30:00.000Z'), new Date()]) {
       const copy = registerTrialPriceCopy(when);
       expect(copy.earlyBird).toBe(false);
-      expect(copy.monthlyChargedLabel).toBe('₹6,000');
-      expect(copy.monthlyStrikeLabel).toBe('₹7,000');
-      expect(copy.monthlyDiscountLabel).toBe('14% off');
+      expect(copy.monthlyChargedLabel).toBe('₹7,000');
+      expect(copy.monthlyStrikeLabel).toBeNull();
+      expect(copy.monthlyDiscountLabel).toBeNull();
       expect(copy.prepaidChargedLabel).toBe('₹18,000');
       expect(copy.prepaidStrikeLabel).toBe('₹21,000');
       expect(copy.prepaidDiscountLabel).toBe('14% off');

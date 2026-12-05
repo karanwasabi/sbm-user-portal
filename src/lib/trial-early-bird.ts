@@ -19,13 +19,13 @@ export type RegisterTrialPriceCopy = {
   prepaidCompareMonthlyLabel: string;
 };
 
-/** Live enroll/register prices: ₹6,000 / month and ₹18,000 prepaid. */
+/** Live enroll/register prices: ₹7,000 / month and ₹18,000 prepaid. */
 export function registerTrialPriceCopy(_now: Date = new Date()): RegisterTrialPriceCopy {
   return {
     earlyBird: false,
-    monthlyChargedLabel: '₹6,000',
-    monthlyStrikeLabel: '₹7,000',
-    monthlyDiscountLabel: '14% off',
+    monthlyChargedLabel: '₹7,000',
+    monthlyStrikeLabel: null,
+    monthlyDiscountLabel: null,
     prepaidChargedLabel: '₹18,000',
     prepaidStrikeLabel: '₹21,000',
     prepaidDiscountLabel: '14% off',
