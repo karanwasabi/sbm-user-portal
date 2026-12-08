@@ -26,6 +26,8 @@ export type TrialCheckoutPreview = {
   product: TrialProduct;
   domestic: TrialQuote;
   international: TrialQuote;
+  early_bird?: boolean;
+  early_bird_remaining?: number;
   razorpay_key_id?: string;
 };
 

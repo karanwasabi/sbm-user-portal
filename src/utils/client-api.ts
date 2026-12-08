@@ -339,6 +339,7 @@ export async function postTrialCheckoutQuote(body: {
   product: TrialProduct;
   country_code: string;
   promo_code?: string;
+  starts?: string;
 }): Promise<TrialQuote> {
   const response = await publicApiFetch('/public/trial/checkout-quote', {
     method: 'POST',

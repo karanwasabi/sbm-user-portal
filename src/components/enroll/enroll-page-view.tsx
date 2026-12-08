@@ -247,6 +247,7 @@ export function EnrollPageView({
             product,
             country_code: countryIso,
             promo_code: normalized,
+            starts: startsOn,
           });
       setAppliedPromo(normalized);
       setQuotedQuote(quote);
