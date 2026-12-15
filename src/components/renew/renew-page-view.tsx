@@ -11,6 +11,7 @@ import { RenewStarsPanel } from '@/components/renew/renew-stars-panel';
 import {
   isBlockedCategory,
   isNewUserCategory,
+  isTrialPricedRenewCategory,
   isSubscribedProfileFieldLocked,
   isTrialPlanOptionsLoading,
   isRenewal1mAutopayPlan,
@@ -273,7 +274,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
         );
         if (!cancelled) {
           setPreview(data);
-          if (isNewUserCategory(category)) {
+          if (isTrialPricedRenewCategory(category)) {
             setSelectedPlan((prev) => prev || data.trial_products?.[0] || 'trial_3m');
           } else if (data.plans && data.plans.length > 0) {
             const planKeys = data.plans.map((plan) => plan.plan_key);
@@ -296,7 +297,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   }, [category, countryIso, blocked, email, pickedStarts, toast]);
 
   useEffect(() => {
-    if (!isNewUserCategory(category) || !preview?.trial_products?.length) {
+    if (!isTrialPricedRenewCategory(category) || !preview?.trial_products?.length) {
       setTrialQuotesByProduct({});
       setTrialQuotesError(false);
       setLoadingTrialQuotes(false);
@@ -347,7 +348,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
 
   const refreshTrialPromoQuote = useCallback(
     async (promo: string) => {
-      if (!category || !isNewUserCategory(category)) return;
+      if (!category || !isTrialPricedRenewCategory(category)) return;
       setQuotePending(true);
       setPromoError(null);
       try {
@@ -372,7 +373,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   );
 
   useEffect(() => {
-    if (!isNewUserCategory(category) || selectedPlan !== 'trial_3m' || !appliedPromo) {
+    if (!isTrialPricedRenewCategory(category) || selectedPlan !== 'trial_3m' || !appliedPromo) {
       return;
     }
 
@@ -396,7 +397,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   const planPickerOptions = useMemo((): RenewPlanPickerOption[] => {
     if (!preview) return [];
 
-    if (isNewUserCategory(category)) {
+    if (isTrialPricedRenewCategory(category)) {
       const options: RenewPlanPickerOption[] = [];
       for (const planKey of preview.trial_products ?? []) {
         const quote = trialQuotesByProduct[planKey];
@@ -445,10 +446,10 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   }, [preview, selectedPlan, countryIso]);
 
   const displayTrialQuote = selectedPlan === 'trial_3m' && appliedPromo ? quotedTrialQuote : trialPreviewQuote;
-  const displayQuote = isNewUserCategory(category) ? displayTrialQuote : renewalQuote;
+  const displayQuote = isTrialPricedRenewCategory(category) ? displayTrialQuote : renewalQuote;
   const displayTotalPaise = displayQuote?.total_paise;
   const newUserPricingLoading =
-    isNewUserCategory(category) && (loadingTrialQuotes || quotePending || planOptionsLoading);
+    isTrialPricedRenewCategory(category) && (loadingTrialQuotes || quotePending || planOptionsLoading);
   const primaryCtaLabel = submitting ? 'Initiating payment…' : isNewUser ? 'Enroll' : 'Renew';
 
   const trialExtendExtensionBasePaiseValue =
@@ -490,7 +491,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   };
 
   const handleApplyPromo = async () => {
-    if (!isNewUserCategory(category) || selectedPlan !== 'trial_3m') return;
+    if (!isTrialPricedRenewCategory(category) || selectedPlan !== 'trial_3m') return;
     const normalized = normalizePromoCode(promoCode);
     if (!normalized) {
       setPromoError('Enter a discount code.');
@@ -598,10 +599,11 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
       });
 
       const checkoutIsNewUser = isNewUserCategory(activeCategory);
+      const checkoutIsTrialPriced = isTrialPricedRenewCategory(activeCategory);
       const welcomeUrl = buildRenewWelcomeUrl(start.checkout_session_id, start.category);
       const pricingRegion = start.pricing_region === 'international' ? 'international' : 'domestic';
       const checkoutValuePaise = start.amount_paise ?? displayTotalPaise;
-      const razorpayReturnFlow = checkoutIsNewUser ? 'trial-enroll' : 'renew';
+      const razorpayReturnFlow = checkoutIsTrialPriced ? 'trial-enroll' : 'renew';
 
       if (checkoutIsNewUser) {
         trackPortalSignUp('trial_enroll');
@@ -610,8 +612,8 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
         valuePaise: checkoutValuePaise,
         cohortName: start.cohort_name,
         pricingRegion,
-        trialProduct: checkoutIsNewUser ? (selectedPlan as TrialProduct) : undefined,
-        renewPlanKey: !checkoutIsNewUser ? start.plan_key : undefined,
+        trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
+        renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
       });
       trackMetaBeginCheckout({ valuePaise: checkoutValuePaise });
 
@@ -628,8 +630,8 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
           valuePaise: start.amount_paise,
           cohortName: start.cohort_name,
           pricingRegion,
-          trialProduct: checkoutIsNewUser ? (selectedPlan as TrialProduct) : undefined,
-          renewPlanKey: !checkoutIsNewUser ? start.plan_key : undefined,
+          trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
+          renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
         });
         clearRenewDraft();
         window.location.href = welcomeUrl;
@@ -649,8 +651,8 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
             valuePaise: start.amount_paise,
             cohortName: start.cohort_name,
             pricingRegion,
-            trialProduct: checkoutIsNewUser ? (selectedPlan as TrialProduct) : undefined,
-            renewPlanKey: !checkoutIsNewUser ? start.plan_key : undefined,
+            trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
+            renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
           },
           prefill: {
             name: `${firstName} ${lastName}`.trim(),
@@ -704,8 +706,8 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
           valuePaise: start.amount_paise,
           cohortName: start.cohort_name,
           pricingRegion,
-          trialProduct: checkoutIsNewUser ? (selectedPlan as TrialProduct) : undefined,
-          renewPlanKey: !checkoutIsNewUser ? start.plan_key : undefined,
+          trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
+          renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
         },
         onSuccess: () => {
           const checkout = lastCheckoutRef.current;
@@ -715,8 +717,8 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
               valuePaise: checkout.valuePaise,
               cohortName: checkout.cohortName,
               pricingRegion: checkout.pricingRegion,
-              trialProduct: checkoutIsNewUser ? (selectedPlan as TrialProduct) : undefined,
-              renewPlanKey: !checkoutIsNewUser ? start.plan_key : undefined,
+              trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
+              renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
             });
           }
           clearRenewDraft();
@@ -728,8 +730,8 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
             valuePaise: start.amount_paise,
             cohortName: start.cohort_name,
             pricingRegion,
-            trialProduct: checkoutIsNewUser ? (selectedPlan as TrialProduct) : undefined,
-            renewPlanKey: !checkoutIsNewUser ? start.plan_key : undefined,
+            trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
+            renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
           });
         },
       });
@@ -752,7 +754,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   // renewers. Future-cohort returnees omit this so the UI shows "Starts".
   const renewFromDateIso = (() => {
     if (preview?.renew_from) return preview.renew_from;
-    if (!category || isNewUserCategory(category)) return undefined;
+    if (!category || isTrialPricedRenewCategory(category)) return undefined;
     if (classification?.access_until && Date.parse(classification.access_until) > Date.now()) {
       return classification.access_until.slice(0, 10);
     }
@@ -957,7 +959,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
                   </p>
                 ) : null}
 
-                {!isNewUserCategory(category) && isValidEmailFormat(email.trim()) ? (
+                {!isTrialPricedRenewCategory(category) && isValidEmailFormat(email.trim()) ? (
                   <RenewStarsPanel
                     email={email.trim().toLowerCase()}
                     countryIso={countryIso}
@@ -968,7 +970,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
                   />
                 ) : null}
 
-                {selectedPlan === 'trial_3m' && isNewUserCategory(category) ? (
+                {selectedPlan === 'trial_3m' && isTrialPricedRenewCategory(category) ? (
                   <Field label="Discount code">
                     <div className="flex gap-2">
                       <TextInput
@@ -1014,7 +1016,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
                     <Loader2 className="h-6 w-6 animate-spin text-brand" />
                   </div>
                 ) : displayQuote && preview.starts_on ? (
-                  isNewUserCategory(category) && displayTrialQuote ? (
+                  isTrialPricedRenewCategory(category) && displayTrialQuote ? (
                     <EnrollPricingSummary
                       product={selectedPlan as TrialProduct}
                       quote={displayTrialQuote}

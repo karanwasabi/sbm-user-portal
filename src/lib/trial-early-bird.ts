@@ -1,4 +1,4 @@
-/** Historical clock cutoff (unused for live first-50 inventory early bird). */
+/** Historical clock cutoff (unused for live special offer). */
 const EARLY_BIRD_CUTOFF_UTC_MS = Date.parse('2026-12-04T20:30:00.000Z');
 
 export function isTrialEarlyBirdActive(now: Date = new Date()): boolean {
@@ -13,31 +13,30 @@ export type RegisterTrialPriceCopy = {
   monthlyDiscountLabel: string | null;
   prepaidChargedLabel: string;
   prepaidStrikeLabel: string | null;
-  /** e.g. "Early bird · 30% off" when list is marked down. */
+  /** e.g. "Special Offer · 20% off" when list is marked down. */
   prepaidDiscountLabel: string | null;
   /** Marketing-only “pay monthly × 3” comparison. */
   prepaidCompareMonthlyLabel: string;
 };
 
 export type RegisterTrialPriceCopyOptions = {
-  /** First-50 Jan prepaid inventory early bird from checkout-preview. */
+  /** @deprecated First-50 early bird retired; ignored. */
   prepaidEarlyBird?: boolean;
 };
 
-/** Live enroll/register prices: ₹7,000 / month; prepaid ₹14,700 early bird or ₹18,000. */
+/** Live enroll/register prices: ₹7,000 / month; prepaid Special Offer ₹16,800. */
 export function registerTrialPriceCopy(
   _now: Date = new Date(),
-  options: RegisterTrialPriceCopyOptions = {}
+  _options: RegisterTrialPriceCopyOptions = {}
 ): RegisterTrialPriceCopy {
-  const prepaidEarlyBird = options.prepaidEarlyBird === true;
   return {
-    earlyBird: prepaidEarlyBird,
+    earlyBird: false,
     monthlyChargedLabel: '₹7,000',
     monthlyStrikeLabel: null,
     monthlyDiscountLabel: null,
-    prepaidChargedLabel: prepaidEarlyBird ? '₹14,700' : '₹18,000',
+    prepaidChargedLabel: '₹16,800',
     prepaidStrikeLabel: '₹21,000',
-    prepaidDiscountLabel: prepaidEarlyBird ? 'Early bird · 30% off' : '14% off',
+    prepaidDiscountLabel: 'Special Offer · 20% off',
     prepaidCompareMonthlyLabel: '₹21,000',
   };
 }

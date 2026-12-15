@@ -6,13 +6,18 @@ export function isNewUserCategory(category: RenewCategory | null) {
   return category === 'new_user' || category === 'new_lead_no_sub';
 }
 
+/** Trial-priced renew path: newbies and returnees (returnees are trial_3m only). */
+export function isTrialPricedRenewCategory(category: RenewCategory | null) {
+  return isNewUserCategory(category) || category === 'returnee_no_sub';
+}
+
 export function isBlockedCategory(category: RenewCategory | null) {
   return category === 'newbie_auto_renew' || category === 'member_auto_renew';
 }
 
 export function isSubscribedLeadCategory(category: RenewCategory | null) {
   if (!category) return false;
-  return !isNewUserCategory(category) && category !== 'returnee_no_sub';
+  return !isTrialPricedRenewCategory(category);
 }
 
 export function isSubscribedProfileFieldLocked(category: RenewCategory | null, prefilledValue?: string) {
@@ -21,19 +26,19 @@ export function isSubscribedProfileFieldLocked(category: RenewCategory | null, p
   return isSubscribedLeadCategory(category) && Boolean(prefilledValue?.trim());
 }
 
-/** Promo codes only apply to the 3-month trial on new-user paths. */
+/** Promo codes only apply to the 3-month trial on newbie/returnee paths. */
 export function shouldClearPromoForPlan(planKey: string) {
   return planKey !== 'trial_3m';
 }
 
 /** Renew categories where renewal_1m is a Razorpay subscription with autopay. */
-export const RENEW_1M_AUTOPAY_CATEGORIES: RenewCategory[] = ['returnee_no_sub', 'old_student_active_renew'];
+export const RENEW_1M_AUTOPAY_CATEGORIES: RenewCategory[] = ['old_student_active_renew'];
 
 export function isRenew1mAutopayCategory(category: RenewCategory | null): boolean {
   return category != null && RENEW_1M_AUTOPAY_CATEGORIES.includes(category);
 }
 
-/** 1-month renewal plan uses Razorpay subscription autopay for returnees and active old-students. */
+/** 1-month renewal plan uses Razorpay subscription autopay for active old-students. */
 export function isRenewal1mAutopayPlan(category: RenewCategory | null, planKey: string) {
   return isRenew1mAutopayCategory(category) && planKey.trim() === 'renewal_1m';
 }
@@ -43,7 +48,7 @@ export function isTrialPlanOptionsLoading(
   trialProductCount: number,
   planPickerOptionCount: number
 ) {
-  return isNewUserCategory(category) && trialProductCount > 0 && planPickerOptionCount < trialProductCount;
+  return isTrialPricedRenewCategory(category) && trialProductCount > 0 && planPickerOptionCount < trialProductCount;
 }
 
 /** Pretax base for the standalone 2-month trial extension (₹6,300 domestic). */

@@ -9,15 +9,12 @@ import { trackPortalEvent } from '@/lib/gtag';
 import { trackMetaCustom } from '@/lib/meta-pixel';
 import { captureUtmAttributionFromLocation } from '@/lib/utm-attribution';
 import { registerTrialPriceCopy, type RegisterTrialPriceCopy } from '@/lib/trial-early-bird';
-import { getTrialCheckoutPreview } from '@/utils/client-api';
 
 const optionCardClassName =
   'flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_30px_-18px_rgba(15,23,42,0.35)] sm:p-6';
 
 export default function RegisterPage() {
-  const [prices, setPrices] = useState<RegisterTrialPriceCopy>(() =>
-    registerTrialPriceCopy(new Date(), { prepaidEarlyBird: true })
-  );
+  const [prices] = useState<RegisterTrialPriceCopy>(() => registerTrialPriceCopy());
 
   useEffect(() => {
     captureUtmAttributionFromLocation();
@@ -27,24 +24,6 @@ export default function RegisterPage() {
     trackMetaCustom('PortalRegisterOptionsViewed', {
       page_path: '/register',
     });
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      try {
-        const preview = await getTrialCheckoutPreview('trial_3m');
-        if (cancelled) return;
-        setPrices(registerTrialPriceCopy(new Date(), { prepaidEarlyBird: preview.early_bird === true }));
-      } catch {
-        if (!cancelled) {
-          setPrices(registerTrialPriceCopy(new Date(), { prepaidEarlyBird: true }));
-        }
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   const handleTrialClick = () => {
@@ -91,7 +70,7 @@ export default function RegisterPage() {
               aria-hidden
               className="invisible rounded-full px-3 py-1 text-[10px] font-bold tracking-wide uppercase"
             >
-              Early bird
+              Special Offer
             </span>
           </div>
           <h2 className="mt-2 text-xl font-bold text-slate-900">MONTHLY</h2>
@@ -120,11 +99,9 @@ export default function RegisterPage() {
 
         <section className={optionCardClassName}>
           <div className="flex min-h-6 items-start justify-end gap-2">
-            {prices.earlyBird ? (
-              <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
-                Early bird
-              </span>
-            ) : null}
+            <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
+              Special Offer
+            </span>
             <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
               WITH MONEYBACK GUARANTEE
             </span>
