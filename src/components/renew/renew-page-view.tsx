@@ -751,15 +751,12 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   };
 
   // Prefer backend renew_from. Fallback: remaining access, else today for past-cohort
-  // renewers. Future-cohort returnees omit this so the UI shows "Starts".
+  // renewers. Trial-priced paths (newbies / returnees) omit this.
   const renewFromDateIso = (() => {
     if (preview?.renew_from) return preview.renew_from;
     if (!category || isTrialPricedRenewCategory(category)) return undefined;
     if (classification?.access_until && Date.parse(classification.access_until) > Date.now()) {
       return classification.access_until.slice(0, 10);
-    }
-    if (category === 'returnee_no_sub' && preview?.starts_on && Date.parse(preview.starts_on) > Date.now()) {
-      return undefined;
     }
     return new Date().toISOString().slice(0, 10);
   })();
