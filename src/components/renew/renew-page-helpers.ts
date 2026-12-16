@@ -31,14 +31,18 @@ export function shouldClearPromoForPlan(planKey: string) {
   return planKey !== 'trial_3m';
 }
 
-/** Renew categories where renewal_1m is a Razorpay subscription with autopay. */
-export const RENEW_1M_AUTOPAY_CATEGORIES: RenewCategory[] = ['old_student_active_renew'];
+/**
+ * Renew categories where renewal_1m opens a Razorpay subscription.
+ * Empty while old-student 1-month is a one-time payment at the era price.
+ * Existing mandates (newbie_auto_renew / member_auto_renew) are unchanged.
+ */
+export const RENEW_1M_AUTOPAY_CATEGORIES: RenewCategory[] = [];
 
 export function isRenew1mAutopayCategory(category: RenewCategory | null): boolean {
   return category != null && RENEW_1M_AUTOPAY_CATEGORIES.includes(category);
 }
 
-/** 1-month renewal plan uses Razorpay subscription autopay for active old-students. */
+/** 1-month renewal plan opens a Razorpay subscription. Currently never, for any category. */
 export function isRenewal1mAutopayPlan(category: RenewCategory | null, planKey: string) {
   return isRenew1mAutopayCategory(category) && planKey.trim() === 'renewal_1m';
 }

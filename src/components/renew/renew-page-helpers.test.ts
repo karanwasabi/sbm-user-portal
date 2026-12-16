@@ -50,12 +50,12 @@ describe('renew-page-helpers', () => {
     expect(isTrialPlanOptionsLoading('returnee_no_sub', 1, 0)).toBe(true);
   });
 
-  it('detects old-student 1-month autopay plan', () => {
-    expect(isRenew1mAutopayCategory('old_student_active_renew')).toBe(true);
+  it('treats 1-month renewals as one-time payments', () => {
+    expect(isRenew1mAutopayCategory('old_student_active_renew')).toBe(false);
     expect(isRenew1mAutopayCategory('returnee_no_sub')).toBe(false);
     expect(isRenew1mAutopayCategory('member_manual_renew')).toBe(false);
     expect(isRenewal1mAutopayPlan('returnee_no_sub', 'renewal_1m')).toBe(false);
-    expect(isRenewal1mAutopayPlan('old_student_active_renew', 'renewal_1m')).toBe(true);
+    expect(isRenewal1mAutopayPlan('old_student_active_renew', 'renewal_1m')).toBe(false);
     expect(isRenewal1mAutopayPlan('newbie_manual_renew', 'renewal_1m')).toBe(false);
   });
 
