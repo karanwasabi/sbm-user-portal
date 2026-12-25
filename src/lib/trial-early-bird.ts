@@ -9,7 +9,7 @@ export type RegisterTrialPriceCopy = {
   earlyBird: boolean;
   monthlyChargedLabel: string;
   monthlyStrikeLabel: string | null;
-  /** e.g. "14% off" when monthly list is marked down. */
+  /** e.g. "Special Offer · 14% off" when monthly list is marked down. */
   monthlyDiscountLabel: string | null;
   prepaidChargedLabel: string;
   prepaidStrikeLabel: string | null;
@@ -24,16 +24,16 @@ export type RegisterTrialPriceCopyOptions = {
   prepaidEarlyBird?: boolean;
 };
 
-/** Live enroll/register prices: ₹7,000 / month; prepaid Special Offer ₹16,800. */
+/** Live enroll/register prices: monthly Special Offer ₹6,000; prepaid Special Offer ₹16,800. */
 export function registerTrialPriceCopy(
   _now: Date = new Date(),
   _options: RegisterTrialPriceCopyOptions = {}
 ): RegisterTrialPriceCopy {
   return {
     earlyBird: false,
-    monthlyChargedLabel: '₹7,000',
-    monthlyStrikeLabel: null,
-    monthlyDiscountLabel: null,
+    monthlyChargedLabel: '₹6,000',
+    monthlyStrikeLabel: '₹7,000',
+    monthlyDiscountLabel: 'Special Offer · 14% off',
     prepaidChargedLabel: '₹16,800',
     prepaidStrikeLabel: '₹21,000',
     prepaidDiscountLabel: 'Special Offer · 20% off',

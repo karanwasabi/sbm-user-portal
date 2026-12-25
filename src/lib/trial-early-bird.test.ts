@@ -7,12 +7,12 @@ describe('trial special offer pricing', () => {
     expect(isTrialEarlyBirdActive(new Date('2026-12-04T20:30:00.000Z'))).toBe(false);
   });
 
-  it('shows ₹7,000 monthly and ₹16,800 special offer prepaid', () => {
+  it('shows ₹6,000 monthly and ₹16,800 special offer prepaid', () => {
     const copy = registerTrialPriceCopy(new Date(), { prepaidEarlyBird: false });
     expect(copy.earlyBird).toBe(false);
-    expect(copy.monthlyChargedLabel).toBe('₹7,000');
-    expect(copy.monthlyStrikeLabel).toBeNull();
-    expect(copy.monthlyDiscountLabel).toBeNull();
+    expect(copy.monthlyChargedLabel).toBe('₹6,000');
+    expect(copy.monthlyStrikeLabel).toBe('₹7,000');
+    expect(copy.monthlyDiscountLabel).toBe('Special Offer · 14% off');
     expect(copy.prepaidChargedLabel).toBe('₹16,800');
     expect(copy.prepaidStrikeLabel).toBe('₹21,000');
     expect(copy.prepaidDiscountLabel).toBe('Special Offer · 20% off');

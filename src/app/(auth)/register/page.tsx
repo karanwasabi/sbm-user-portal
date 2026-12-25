@@ -66,10 +66,7 @@ export default function RegisterPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={optionCardClassName}>
           <div className="flex min-h-6 items-start justify-end">
-            <span
-              aria-hidden
-              className="invisible rounded-full px-3 py-1 text-[10px] font-bold tracking-wide uppercase"
-            >
+            <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
               Special Offer
             </span>
           </div>
