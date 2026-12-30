@@ -59,7 +59,7 @@ export default function RegisterPage() {
           <SbmWordmark size="lg" showSubtitle={false} />
         </div>
         <p className="text-center text-sm font-medium text-slate-500 sm:text-left">
-          Choose how you want to begin <span className="font-bold text-brand">Take Control</span>
+          Choose how you want to begin <span className="font-bold text-brand">Take Control – Coach Led</span>
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export default function RegisterPage() {
               WITH MONEYBACK GUARANTEE
             </span>
           </div>
-          <h2 className="mt-2 text-xl font-bold text-slate-900">3-MONTH TAKE CONTROL PROGRAM</h2>
+          <h2 className="mt-2 text-xl font-bold text-slate-900">COACH LED · 3 MONTHS</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
             <li>12-week, structured flagship program</li>
             <li>

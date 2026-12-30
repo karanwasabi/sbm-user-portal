@@ -9,6 +9,7 @@ const PUBLIC_ROUTES = [
   '/register',
   '/subscribe',
   '/enroll',
+  '/take-control',
   '/renew',
   '/renewal',
   '/events',
@@ -133,6 +134,8 @@ export async function updateSession(request: NextRequest) {
       pathname === '/payment/return' ||
       pathname === '/enroll' ||
       pathname.startsWith('/enroll/') ||
+      pathname === '/take-control' ||
+      pathname.startsWith('/take-control/') ||
       pathname === '/renew' ||
       pathname.startsWith('/renew/') ||
       pathname === '/renewal' ||

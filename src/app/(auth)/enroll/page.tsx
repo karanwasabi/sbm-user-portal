@@ -16,6 +16,7 @@ export default async function EnrollPage() {
         welcomeProductParam="trial_3m"
         countries={countries}
         suggestedCountryIso={suggestedCountryIso}
+        takeControlTier={2}
       />
     </Suspense>
   );

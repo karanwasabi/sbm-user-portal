@@ -50,6 +50,8 @@ type EnrollPageViewProps = {
   suggestedCountryIso?: string;
   /** Secret-gated late join into locked Nov 16 at old prices. */
   lateNov16?: boolean;
+  /** 1 Coach Guided, 2 Coach Led. Defaults to Led. */
+  takeControlTier?: 1 | 2;
 };
 
 export function EnrollPageView({
@@ -58,7 +60,9 @@ export function EnrollPageView({
   countries,
   suggestedCountryIso,
   lateNov16 = false,
+  takeControlTier = 2,
 }: EnrollPageViewProps) {
+  const planName = takeControlTier === 1 ? 'Coach Guided' : 'Coach Led';
   const discountCodeEnabled = product === 'trial_3m';
   const router = useRouter();
   const pathname = usePathname();
@@ -176,7 +180,7 @@ export function EnrollPageView({
         setPreview(data);
         return;
       }
-      const data = await getTrialCheckoutPreview(product, startsOn);
+      const data = await getTrialCheckoutPreview(product, startsOn, takeControlTier);
       setPreview(data);
     } catch {
       setPreview(null);
@@ -188,7 +192,7 @@ export function EnrollPageView({
     } finally {
       setLoadingPreview(false);
     }
-  }, [product, startsOn, lateNov16, access]);
+  }, [product, startsOn, lateNov16, access, takeControlTier]);
 
   useEffect(() => {
     void loadPreview();
@@ -248,6 +252,7 @@ export function EnrollPageView({
             country_code: countryIso,
             promo_code: normalized,
             starts: startsOn,
+            take_control_tier: takeControlTier,
           });
       setAppliedPromo(normalized);
       setQuotedQuote(quote);
@@ -323,6 +328,7 @@ export function EnrollPageView({
         country_code: countryIso,
         dpdp_consent: true,
         starts: startsOn,
+        take_control_tier: takeControlTier,
         ...(readAttributionPayloadForApi() ?? {}),
         ...(discountCodeEnabled && appliedPromo ? { promo_code: appliedPromo } : {}),
       };
@@ -368,7 +374,7 @@ export function EnrollPageView({
         orderId: start.razorpay_order_id,
         customerId: start.razorpay_customer_id,
         checkoutSessionId: start.checkout_session_id,
-        description: `Take Control · ${start.cohort_name}`,
+        description: `Take Control · ${planName} · ${start.cohort_name}`,
         pricingRegion: countryIso === 'IN' ? 'domestic' : 'international',
         returnDestination: welcomeUrl,
         pendingCheckout: {
@@ -423,7 +429,7 @@ export function EnrollPageView({
             <SbmWordmark size="lg" showSubtitle={false} />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            Take Control: <span className="text-brand">{enrollProgramLabel(product)}</span>
+            Take Control – {planName}: <span className="text-brand">{enrollProgramLabel(product)}</span>
           </h1>
         </div>
 

@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import {
+  TAKE_CONTROL_GUIDED_ENROLL_PATH,
+  TAKE_CONTROL_LED_MONTHLY_ENROLL_PATH,
+  TAKE_CONTROL_LED_ONCE_ENROLL_PATH,
+  takeControlLedEnrollPath,
+} from '@/lib/take-control-landing';
+
+describe('take control landing enroll links', () => {
+  it('sends Guided to the guided enroll path', () => {
+    expect(TAKE_CONTROL_GUIDED_ENROLL_PATH).toBe('/enroll/guided?starts=2027-01-11');
+  });
+
+  it('switches Coach Led pay once and monthly links', () => {
+    expect(takeControlLedEnrollPath(false)).toBe(TAKE_CONTROL_LED_ONCE_ENROLL_PATH);
+    expect(takeControlLedEnrollPath(true)).toBe(TAKE_CONTROL_LED_MONTHLY_ENROLL_PATH);
+    expect(TAKE_CONTROL_LED_ONCE_ENROLL_PATH).toBe('/enroll?starts=2027-01-11');
+    expect(TAKE_CONTROL_LED_MONTHLY_ENROLL_PATH).toBe('/enroll/monthly?starts=2027-01-11');
+  });
+});

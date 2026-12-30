@@ -24,6 +24,7 @@ export type TrialCheckoutPreview = {
   starts_on: string;
   days_until_start: number;
   product: TrialProduct;
+  take_control_tier?: 1 | 2;
   domestic: TrialQuote;
   international: TrialQuote;
   early_bird?: boolean;
@@ -72,6 +73,7 @@ export type TrialCheckoutStartRequest = {
   dpdp_consent: boolean;
   /** YYYY-MM-DD cohort start for dual-batch enroll. */
   starts?: string;
+  take_control_tier?: 1 | 2;
   promo_code?: string;
   utm_source?: string;
   utm_medium?: string;

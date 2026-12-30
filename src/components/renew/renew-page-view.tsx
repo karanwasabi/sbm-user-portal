@@ -249,7 +249,13 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   const autoRenewBlocked = isBlockedCategory(category);
   const showPlans = classification && !blocked;
   const isNewUser = isNewUserCategory(category);
-  const pageTitle = isNewUser ? 'Join Take Control' : 'Renew Take Control';
+  const returneeTier = preview?.take_control_tier === 1 ? 1 : 2;
+  const returneePlanName = returneeTier === 1 ? 'Coach Guided' : 'Coach Led';
+  const pageTitle = isNewUser
+    ? 'Join Take Control – Coach Led'
+    : category === 'returnee_no_sub'
+      ? `Return to Take Control – ${returneePlanName}`
+      : 'Renew Take Control';
   const pageSubtitle = isNewUser
     ? 'Enter your details below to enroll in Take Control.'
     : 'Enter your details below to renew your membership.';
@@ -312,7 +318,12 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
       try {
         const pairs = await Promise.all(
           products.map(async (planKey) => {
-            const data = await getTrialCheckoutPreview(planKey as TrialProduct);
+            const data = await getTrialCheckoutPreview(
+              planKey as TrialProduct,
+              undefined,
+              category === 'returnee_no_sub' ? returneeTier : 2,
+              category === 'returnee_no_sub' ? email.trim() : undefined
+            );
             const quote = countryIso === 'IN' ? data.domestic : data.international;
             return [planKey, quote] as const;
           })
@@ -335,7 +346,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
     return () => {
       cancelled = true;
     };
-  }, [category, preview?.trial_products, countryIso, toast]);
+  }, [category, preview?.trial_products, preview?.take_control_tier, countryIso, email, toast]);
 
   useEffect(() => {
     if (shouldClearPromoForPlan(selectedPlan)) {
@@ -357,6 +368,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
           plan_key: 'trial_3m',
           country_code: countryIso,
           promo_code: promo,
+          email: email.trim(),
         });
         setAppliedPromo(promo);
         setQuotedTrialQuote(quote as TrialQuote);

@@ -61,6 +61,7 @@ export type RenewCheckoutPreview = {
   renew_from?: string;
   plans?: RenewPlanPreview[];
   trial_products?: string[];
+  take_control_tier?: 1 | 2;
   razorpay_key_id?: string;
 };
 

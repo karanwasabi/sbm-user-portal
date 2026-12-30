@@ -317,10 +317,21 @@ export async function getTrialEnrollableCohorts(): Promise<
   return response.json() as Promise<import('@/types/trial').PublicTrialEnrollableCohortsResponse>;
 }
 
-export async function getTrialCheckoutPreview(product: TrialProduct, starts?: string): Promise<TrialCheckoutPreview> {
+export async function getTrialCheckoutPreview(
+  product: TrialProduct,
+  starts?: string,
+  takeControlTier?: 1 | 2,
+  email?: string
+): Promise<TrialCheckoutPreview> {
   const params = new URLSearchParams({ product });
   if (starts?.trim()) {
     params.set('starts', starts.trim());
+  }
+  if (takeControlTier) {
+    params.set('tier', String(takeControlTier));
+  }
+  if (email?.trim()) {
+    params.set('email', email.trim());
   }
   const response = await publicApiFetch(`/public/trial/checkout-preview?${params.toString()}`);
   return response.json() as Promise<TrialCheckoutPreview>;
@@ -340,6 +351,7 @@ export async function postTrialCheckoutQuote(body: {
   country_code: string;
   promo_code?: string;
   starts?: string;
+  take_control_tier?: 1 | 2;
 }): Promise<TrialQuote> {
   const response = await publicApiFetch('/public/trial/checkout-quote', {
     method: 'POST',
@@ -557,6 +569,7 @@ export async function postRenewCheckoutQuote(body: {
   plan_key: string;
   country_code: string;
   promo_code?: string;
+  email?: string;
 }): Promise<import('@/types/trial').TrialQuote> {
   const response = await publicApiFetch('/public/renew/checkout-quote', {
     method: 'POST',

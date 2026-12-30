@@ -793,7 +793,7 @@ export function RegisterCheckoutSection({
       <div className="rounded-xl border border-slate-200 px-4 py-3.5">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-base font-bold text-slate-900">Take Control</p>
+            <p className="text-base font-bold text-slate-900">Take Control – Coach Led</p>
             <p className="mt-0.5 text-xs font-medium text-slate-500">Starts {batchDate}</p>
           </div>
           <div className="shrink-0 text-right">
