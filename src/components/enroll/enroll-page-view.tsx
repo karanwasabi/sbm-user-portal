@@ -63,7 +63,7 @@ export function EnrollPageView({
   takeControlTier = 2,
 }: EnrollPageViewProps) {
   const planName = takeControlTier === 1 ? 'Coach Guided' : 'Coach Led';
-  const discountCodeEnabled = product === 'trial_3m';
+  const discountCodeEnabled = product === 'trial_3m' && takeControlTier !== 1;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

@@ -14,22 +14,22 @@ describe('take control special pricing FOMO copy', () => {
     );
   });
 
-  it('switches to ending soon at midnight IST on 1 Jan 2027', () => {
+  it('switches to 9 January registration copy at midnight IST on 1 Jan 2027', () => {
     expect(takeControlSpecialPricingEnded(TAKE_CONTROL_SPECIAL_PRICING_ENDS_AT)).toBe(true);
     expect(applyTakeControlFomoCopy('Special pricing till 31 December', TAKE_CONTROL_SPECIAL_PRICING_ENDS_AT)).toBe(
-      'Special pricing ending soon'
+      'Registrations close 9 January'
     );
     expect(applyTakeControlFomoCopy('Special pricing till 31 Dec', TAKE_CONTROL_SPECIAL_PRICING_ENDS_AT)).toBe(
-      'Special pricing ending soon'
+      'Registrations close 9 Jan'
     );
     expect(
       applyTakeControlFomoCopy(
         'From ₹13,500 till 31 December · Batch starts 11 January',
         TAKE_CONTROL_SPECIAL_PRICING_ENDS_AT
       )
-    ).toBe('From ₹13,500 · Special pricing ending soon · Batch starts 11 January');
+    ).toBe('Registrations close 9 January · Batch starts 11 January');
     expect(applyTakeControlFomoCopy('You save ₹1,500 · till 31 Dec', TAKE_CONTROL_SPECIAL_PRICING_ENDS_AT)).toBe(
-      'You save ₹1,500 · ending soon'
+      'You save ₹1,500'
     );
   });
 });

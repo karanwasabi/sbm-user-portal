@@ -66,9 +66,11 @@ export default function RegisterPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={optionCardClassName}>
           <div className="flex min-h-6 items-start justify-end">
-            <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
-              Special Offer
-            </span>
+            {prices.monthlyDiscountLabel ? (
+              <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
+                Special Offer
+              </span>
+            ) : null}
           </div>
           <h2 className="mt-2 text-xl font-bold text-slate-900">MONTHLY</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
@@ -96,9 +98,11 @@ export default function RegisterPage() {
 
         <section className={optionCardClassName}>
           <div className="flex min-h-6 items-start justify-end gap-2">
-            <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
-              Special Offer
-            </span>
+            {prices.prepaidDiscountLabel?.startsWith('Special Offer') ? (
+              <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold tracking-wide text-brand uppercase">
+                Special Offer
+              </span>
+            ) : null}
             <span className="rounded-full bg-brand px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
               WITH MONEYBACK GUARANTEE
             </span>

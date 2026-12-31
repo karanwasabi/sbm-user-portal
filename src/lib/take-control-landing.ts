@@ -1,4 +1,5 @@
 import { DEFAULT_PUBLIC_TRIAL_STARTS } from '@/lib/public-trial-cohort';
+import { takeControlSpecialPricingEnded } from '@/lib/take-control-fomo';
 
 export const TAKE_CONTROL_LANDING_PATH = '/take-control';
 
@@ -67,6 +68,16 @@ export const TAKE_CONTROL_LANDING_FAQS: { question: string; answer: string }[] =
       'Yes. The plan cuts back sugar and starch and adds protein and fibre, which suits all three, with simple tweaks for your condition. It’s a group program, customised by age, weight and gender rather than built around a medical plan, so keep taking any medication you’re on and talk to your coach once you enrol.',
   },
 ];
+
+const TAKE_CONTROL_JAN_2027_COST_FAQ =
+  'Take Control is a 3-month program. Take Control – Coach Guided is ₹15,000 for all 12 weeks, paid once. Take Control – Coach Led is ₹17,500 for all 12 weeks, or ₹7,000 a month. All prices exclusive of taxes.';
+
+export function takeControlLandingFaqs(now = Date.now()): { question: string; answer: string }[] {
+  if (!takeControlSpecialPricingEnded(now)) return TAKE_CONTROL_LANDING_FAQS;
+  return TAKE_CONTROL_LANDING_FAQS.map((item) =>
+    item.question === 'What does it cost?' ? { ...item, answer: TAKE_CONTROL_JAN_2027_COST_FAQ } : item
+  );
+}
 
 export const TAKE_CONTROL_TESTIMONIALS: { quote: string; name: string }[] = [
   {

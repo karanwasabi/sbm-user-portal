@@ -771,7 +771,7 @@ body{padding-bottom:72px!important}
 .lp-stick .lp-short{display:none}
 @media (max-width:600px){.lp-stick span .lp-long{display:none}.lp-stick .lp-short{display:inline!important}.lp-stick span{font-size:13.5px}.lp-stick .lp-wrap{justify-content:space-between;gap:10px}}
 </style>
-<div class="lp-bar"><span>Registrations open now for January batch!</span><span class="lp-badge">Special pricing till 31 December</span></div>
+<div class="lp-bar" id="tc-ribbon"><span>Registrations open now for January batch!</span><span class="lp-badge">Special pricing till 31 December</span></div>
 <div class="lp-head"><div class="lp-wrap"><a aria-label="Slow Burn Method homepage" href="https://slowburnmethod.in/" target="_top"><img alt="Slow Burn Method" src="assets/76cb6643a5be.webp"/></a></div></div>
 </div>
 <!-- ** Header Wrapper - End ** -->
@@ -902,7 +902,7 @@ body{padding-bottom:72px!important}
 </div>
 <h1 class="sbm3-heading">Take the weight off.<br/><span class="sbm3-heading-em">And this time, it stays off.</span></h1>
 <p class="sbm3-lead">You've lost weight before. Then life got busy. This time, build habits that keep it off for life.</p>
-<div class="sbm3-dates">
+<div class="sbm3-dates" id="tc-hero-dates">
 <span aria-hidden="true" class="sbm3-icon"><img alt="calendar-today-icon" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCIgaGVpZ2h0PSIyMHB4IiB3aWR0aD0iMjBweCIgZmlsbD0iI0UwOTEzMiI+CiAgPHBhdGggZD0iTTQuNSwxOHEtMC42MiwwLTEuMDYtMC40NVQzLDE2LjVWNS41UTMsNC45IDMuNDQsNC40NVQ0LjUsNEg2VjJINy41VjRoNVYySDE0VjRoMS41cTAuNjIsMCAxLjA2LDAuNDVUMTcsNS41djExcTAsMC42LTAuNDQsMS4wNVQxNS41LDE4SDQuNVptMC0xLjVoMTFWOUg0LjV2Ny41Wm0wLTloMTF2LTJINC41djJabTAsMHYtMnYyWiI+PC9wYXRoPgo8L3N2Zz4K"/></span>
 <span>Batch starts <strong>Mon, 11 Jan</strong></span>
 <!-- <span class="sbm3-sep" aria-hidden="true">·</span>
@@ -910,8 +910,8 @@ body{padding-bottom:72px!important}
 </div>
 <div class="sbm3-cta">
 <a class="sbm3-btn" href="#register-now">Register for the January batch</a>
-<p style="color: #E09132;line-height: 1.2;"><strong>Special pricing till 31 December</strong></p>
-<p class="sbm3-price">From <s>₹15,000</s> <strong>₹13,500</strong> for 12 weeks + taxes</p>
+<p id="tc-hero-special" style="color: #E09132;line-height: 1.2;"><strong>Special pricing till 31 December</strong></p>
+<p class="sbm3-price" id="tc-hero-price">From <s>₹15,000</s> <strong>₹13,500</strong> for 12 weeks + taxes</p>
 </div>
 </section>
 <div class="sbm3-coach">
@@ -2629,7 +2629,7 @@ body{padding-bottom:72px!important}
 <div class="so-wrap">
 <p class="so-eyebrow">Find the plan that fits you</p>
 <h2>Choose the level of guidance and support that suits you best.</h2>
-<span class="so-batch">January batch starts Monday, 11 January</span>
+<span class="so-batch" id="tc-batch">January batch starts Monday, 11 January</span>
 <div class="so-grid">
 <article class="so-card">
 <div class="so-img"><img alt="An SBM coach reviewing a student's week" src="assets/1149175554e9.jpg"/></div>
@@ -2647,7 +2647,7 @@ body{padding-bottom:72px!important}
 <li>7-Day Reset Protocol™</li>
 </ul></div>
 <div class="so-block"><span class="so-l">For you if</span><p>You want a structured plan with weekly guidance from your coach.</p></div>
-<div class="so-foot">
+<div class="so-foot" id="tc-guided-foot">
 <div><span class="so-off">10% OFF</span>
 <div class="so-price"><s>₹15,000</s>₹13,500<small>+ taxes · 12 weeks</small></div><div class="so-pm">₹4,500 a month</div></div>
 <div class="so-save">You save ₹1,500 <span class="so-valid">· till 31 Dec</span></div>
@@ -2677,12 +2677,12 @@ body{padding-bottom:72px!important}
 <label class="so-opt"><input checked="" id="cl-once" name="cl-pay" type="radio" value="once"/><b>Pay once</b></label>
 <label class="so-opt"><input id="cl-month" name="cl-pay" type="radio" value="month"/><b>Pay monthly</b></label>
 </div>
-<div class="so-pp" data-pay="once">
+<div class="so-pp" data-pay="once" id="tc-led-once">
 <span class="so-off">20% OFF</span>
 <div class="so-price"><s>₹21,000</s>₹16,800<small>+ taxes · 12 weeks</small></div><div class="so-pm">₹5,600 a month</div>
 <div class="so-save" style="margin-top:10px">You save ₹4,200 <span class="so-valid">· till 31 Dec</span></div>
 </div>
-<div class="so-pp" data-pay="month" hidden="">
+<div class="so-pp" data-pay="month" id="tc-led-month" hidden="">
 <div class="so-price"><s>₹7,000</s>₹6,000<small>a month + taxes · till 31 Dec</small></div>
 </div>
 <a class="so-btn" href="/enroll?starts=2027-01-11" id="cl-join" target="_top">Join The January Batch</a>
@@ -2824,7 +2824,7 @@ body{padding-bottom:72px!important}
 <div aria-labelledby="e-n-accordion-item-5858" class="elementor-element elementor-element-62f1e32 e-flex e-con-boxed e-con e-child" data-e-type="container" data-element_type="container" data-id="62f1e32" role="region">
 <div class="e-con-inner">
 <div class="elementor-element elementor-element-e1c7b83 elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="e1c7b83" data-settings='{"wdt_animation_effect":"none"}' data-widget_type="text-editor.default">
-<p>Take Control is a 3-month program. Take Control – Coach Guided is ₹13,500 for all 12 weeks till 31 December (10% off ₹15,000), paid once. Take Control – Coach Led is ₹16,800 for all 12 weeks till 31 December (20% off ₹21,000), or ₹6,000 a month. All prices exclusive of taxes.</p> </div>
+<p id="tc-faq-cost">Take Control is a 3-month program. Take Control – Coach Guided is ₹13,500 for all 12 weeks till 31 December (10% off ₹15,000), paid once. Take Control – Coach Led is ₹16,800 for all 12 weeks till 31 December (20% off ₹21,000), or ₹6,000 a month. All prices exclusive of taxes.</p> </div>
 </div>
 </div>
 </details>
@@ -2876,7 +2876,7 @@ body{padding-bottom:72px!important}
 </a>
 </div>
 <div class="elementor-element elementor-element-d2e6888 elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="d2e6888" data-settings='{"wdt_animation_effect":"none"}' data-widget_type="text-editor.default">
-<p>From ₹13,500 till 31 December · Batch starts 11 January</p> </div>
+<p id="tc-fence-copy">From ₹13,500 till 31 December · Batch starts 11 January</p> </div>
 </div>
 </div>
 </div>
@@ -2888,31 +2888,35 @@ body{padding-bottom:72px!important}
 </div><!-- **Wrapper - End** -->
 <span class="elementor-screen-only" id="elementor-device-mode"></span>
 <svg class="e-font-icon-svg-symbols" style="display: none;"></svg>
-<p class="a11y-speak-intro-text" hidden="" id="a11y-speak-intro-text" style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;">Notifications</p><div aria-atomic="true" aria-live="assertive" aria-relevant="additions text" class="a11y-speak-region" id="a11y-speak-assertive" style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;"></div><div aria-atomic="true" aria-live="polite" aria-relevant="additions text" class="a11y-speak-region" id="a11y-speak-polite" style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;"></div><div class="widget_shopping_cart_live_region screen-reader-text" role="status"></div><div aria-label="Register" class="lp-stick" role="region"><div class="lp-wrap"><span><span class="lp-long">Join the January batch · <b>Special pricing till 31 December</b></span><b class="lp-short">Special pricing till 31 Dec</b></span><a href="#register-now">Register now</a></div></div>
+<p class="a11y-speak-intro-text" hidden="" id="a11y-speak-intro-text" style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;">Notifications</p><div aria-atomic="true" aria-live="assertive" aria-relevant="additions text" class="a11y-speak-region" id="a11y-speak-assertive" style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;"></div><div aria-atomic="true" aria-live="polite" aria-relevant="additions text" class="a11y-speak-region" id="a11y-speak-polite" style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;"></div><div class="widget_shopping_cart_live_region screen-reader-text" role="status"></div><div aria-label="Register" class="lp-stick" id="tc-sticky" role="region"><div class="lp-wrap"><span><span class="lp-long">Join the January batch · <b>Special pricing till 31 December</b></span><b class="lp-short">Special pricing till 31 Dec</b></span><a href="#register-now">Register now</a></div></div>
 
 <script>
 (function () {
   var END = Date.parse('2027-01-01T00:00:00+05:30');
-  var replacements = [
-    ['Special pricing till 31 December', 'Special pricing ending soon'],
-    ['Special pricing till 31 Dec', 'Special pricing ending soon'],
-    ['From ₹13,500 till 31 December', 'From ₹13,500 · Special pricing ending soon'],
-    ['till 31 December', 'ending soon'],
-    ['till 31 Dec', 'ending soon']
-  ];
+  function setText(id, html) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
   function apply() {
     if (Date.now() < END) return;
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach(function (node) {
-      var text = node.nodeValue;
-      if (!text) return;
-      replacements.forEach(function (pair) {
-        if (text.indexOf(pair[0]) !== -1) text = text.split(pair[0]).join(pair[1]);
-      });
-      node.nodeValue = text;
-    });
+    setText('tc-ribbon', '<span>Registrations close 9 January</span>');
+    var dates = document.getElementById('tc-hero-dates');
+    if (dates) {
+      var icon = dates.querySelector('.sbm3-icon');
+      dates.innerHTML = '';
+      if (icon) dates.appendChild(icon);
+      dates.insertAdjacentHTML('beforeend', '<span>Batch starts <strong>Mon, 11 Jan</strong> · Registration closes <strong>Sat, 9 Jan</strong></span>');
+    }
+    var special = document.getElementById('tc-hero-special');
+    if (special) special.remove();
+    setText('tc-hero-price', 'From <strong>₹15,000</strong> for 12 weeks + taxes');
+    setText('tc-batch', 'January batch starts Monday, 11 January. Registrations close Saturday, 9 January');
+    setText('tc-guided-foot', '<div><div class="so-price">₹15,000<small>+ taxes · 12 weeks</small></div><div class="so-pm">₹5,000 a month</div></div><a class="so-btn" href="/enroll/guided?starts=2027-01-11" target="_top">Join The January Batch</a>');
+    setText('tc-led-once', '<div class="so-price"><s>₹21,000</s>₹17,500<small>+ taxes · 12 weeks</small></div><div class="so-pm">₹5,833 a month</div><div class="so-save" style="margin-top:10px">You save ₹3,500</div>');
+    setText('tc-led-month', '<div class="so-price">₹7,000<small>a month + taxes</small></div>');
+    setText('tc-faq-cost', 'Take Control is a 3-month program. Take Control – Coach Guided is ₹15,000 for all 12 weeks, paid once. Take Control – Coach Led is ₹17,500 for all 12 weeks, or ₹7,000 a month. All prices exclusive of taxes.');
+    setText('tc-fence-copy', 'Registrations close 9 January · Batch starts 11 January');
+    setText('tc-sticky', '<div class="lp-wrap"><span><span class="lp-long">Join the January batch · <b>Registrations close 9 Jan</b></span><b class="lp-short">Join Jan batch</b></span><a href="#register-now">Register now</a></div>');
   }
   apply();
   var wait = END - Date.now();

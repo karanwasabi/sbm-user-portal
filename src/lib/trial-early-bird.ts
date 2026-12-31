@@ -1,3 +1,5 @@
+import { takeControlSpecialPricingEnded } from '@/lib/take-control-fomo';
+
 /** Historical clock cutoff (unused for live special offer). */
 const EARLY_BIRD_CUTOFF_UTC_MS = Date.parse('2026-12-04T20:30:00.000Z');
 
@@ -24,11 +26,23 @@ export type RegisterTrialPriceCopyOptions = {
   prepaidEarlyBird?: boolean;
 };
 
-/** Live enroll/register prices: monthly Special Offer ₹6,000; prepaid Special Offer ₹16,800. */
+/** Live enroll/register prices. December specials last through 31 Dec 2026 IST. */
 export function registerTrialPriceCopy(
-  _now: Date = new Date(),
+  now: Date = new Date(),
   _options: RegisterTrialPriceCopyOptions = {}
 ): RegisterTrialPriceCopy {
+  if (takeControlSpecialPricingEnded(now.getTime())) {
+    return {
+      earlyBird: false,
+      monthlyChargedLabel: '₹7,000',
+      monthlyStrikeLabel: null,
+      monthlyDiscountLabel: null,
+      prepaidChargedLabel: '₹17,500',
+      prepaidStrikeLabel: '₹21,000',
+      prepaidDiscountLabel: 'You save ₹3,500',
+      prepaidCompareMonthlyLabel: '₹21,000',
+    };
+  }
   return {
     earlyBird: false,
     monthlyChargedLabel: '₹6,000',
