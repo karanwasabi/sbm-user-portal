@@ -50,6 +50,7 @@ function trackCheckoutPurchaseFromPending(sessionId: string, pending: PendingChe
     pricingRegion: pending?.pricingRegion,
     trialProduct: pending?.trialProduct,
     renewPlanKey: pending?.renewPlanKey,
+    takeControlTier: pending?.takeControlTier,
   });
 }
 

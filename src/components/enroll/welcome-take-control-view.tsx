@@ -10,6 +10,7 @@ import { trackCheckoutRegistrationOnce } from '@/lib/checkout-analytics';
 
 type WelcomeTakeControlViewProps = {
   sessionId?: string;
+  takeControlTier?: 1 | 2;
 };
 
 function formatDateLabel(iso?: string): string | null {
@@ -19,7 +20,7 @@ function formatDateLabel(iso?: string): string | null {
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-export function WelcomeTakeControlView({ sessionId }: WelcomeTakeControlViewProps) {
+export function WelcomeTakeControlView({ sessionId, takeControlTier }: WelcomeTakeControlViewProps) {
   const [status, setStatus] = useState<'loading' | 'success' | 'pending'>('loading');
   const [startsOn, setStartsOn] = useState<string | null>(null);
 
@@ -38,7 +39,7 @@ export function WelcomeTakeControlView({ sessionId }: WelcomeTakeControlViewProp
           setStatus('success');
           setStartsOn(result.starts_on ?? null);
           if (result.user_id) {
-            trackCheckoutRegistrationOnce(result.user_id);
+            trackCheckoutRegistrationOnce(result.user_id, takeControlTier);
           }
           return;
         }
@@ -61,7 +62,7 @@ export function WelcomeTakeControlView({ sessionId }: WelcomeTakeControlViewProp
       window.clearInterval(interval);
       window.clearTimeout(timeout);
     };
-  }, [sessionId]);
+  }, [sessionId, takeControlTier]);
 
   const startLabel = formatDateLabel(startsOn ?? undefined);
 

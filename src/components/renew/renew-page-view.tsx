@@ -249,7 +249,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
   const autoRenewBlocked = isBlockedCategory(category);
   const showPlans = classification && !blocked;
   const isNewUser = isNewUserCategory(category);
-  const returneeTier = preview?.take_control_tier === 1 ? 1 : 2;
+  const returneeTier: 1 | 2 = preview?.take_control_tier === 1 ? 1 : 2;
   const returneePlanName = returneeTier === 1 ? 'Coach Guided' : 'Coach Led';
   const pageTitle = isNewUser
     ? 'Join Take Control – Coach Led'
@@ -617,17 +617,26 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
       const checkoutValuePaise = start.amount_paise ?? displayTotalPaise;
       const razorpayReturnFlow = checkoutIsTrialPriced ? 'trial-enroll' : 'renew';
 
-      if (checkoutIsNewUser) {
-        trackPortalSignUp('trial_enroll');
-      }
-      trackPortalBeginCheckout({
+      const trialProduct = checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined;
+      const renewPlanKey = !checkoutIsTrialPriced ? start.plan_key : undefined;
+      const checkoutAnalytics = {
         valuePaise: checkoutValuePaise,
         cohortName: start.cohort_name,
         pricingRegion,
-        trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
-        renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
+        trialProduct,
+        renewPlanKey,
+        takeControlTier: returneeTier,
+      };
+
+      if (checkoutIsNewUser) {
+        trackPortalSignUp('trial_enroll', returneeTier);
+      }
+      trackPortalBeginCheckout(checkoutAnalytics);
+      trackMetaBeginCheckout({
+        valuePaise: checkoutValuePaise,
+        trialProduct,
+        takeControlTier: returneeTier,
       });
-      trackMetaBeginCheckout({ valuePaise: checkoutValuePaise });
 
       lastCheckoutRef.current = {
         sessionId: start.checkout_session_id,
@@ -642,8 +651,9 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
           valuePaise: start.amount_paise,
           cohortName: start.cohort_name,
           pricingRegion,
-          trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
-          renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
+          trialProduct,
+          renewPlanKey,
+          takeControlTier: returneeTier,
         });
         clearRenewDraft();
         window.location.href = welcomeUrl;
@@ -663,8 +673,9 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
             valuePaise: start.amount_paise,
             cohortName: start.cohort_name,
             pricingRegion,
-            trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
-            renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
+            trialProduct,
+            renewPlanKey,
+            takeControlTier: returneeTier,
           },
           prefill: {
             name: `${firstName} ${lastName}`.trim(),
@@ -681,6 +692,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
                 cohortName: checkout.cohortName,
                 pricingRegion: checkout.pricingRegion,
                 renewPlanKey: start.plan_key,
+                takeControlTier: returneeTier,
               });
             }
             clearRenewDraft();
@@ -693,6 +705,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
               cohortName: start.cohort_name,
               pricingRegion,
               renewPlanKey: start.plan_key,
+              takeControlTier: returneeTier,
             });
           },
         });
@@ -718,8 +731,9 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
           valuePaise: start.amount_paise,
           cohortName: start.cohort_name,
           pricingRegion,
-          trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
-          renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
+          trialProduct,
+          renewPlanKey,
+          takeControlTier: returneeTier,
         },
         onSuccess: () => {
           const checkout = lastCheckoutRef.current;
@@ -729,8 +743,9 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
               valuePaise: checkout.valuePaise,
               cohortName: checkout.cohortName,
               pricingRegion: checkout.pricingRegion,
-              trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
-              renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
+              trialProduct,
+              renewPlanKey,
+              takeControlTier: returneeTier,
             });
           }
           clearRenewDraft();
@@ -742,8 +757,9 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
             valuePaise: start.amount_paise,
             cohortName: start.cohort_name,
             pricingRegion,
-            trialProduct: checkoutIsTrialPriced ? (selectedPlan as TrialProduct) : undefined,
-            renewPlanKey: !checkoutIsTrialPriced ? start.plan_key : undefined,
+            trialProduct,
+            renewPlanKey,
+            takeControlTier: returneeTier,
           });
         },
       });

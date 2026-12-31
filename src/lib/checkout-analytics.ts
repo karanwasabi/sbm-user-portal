@@ -28,14 +28,15 @@ export function trackCheckoutPurchaseOnce(
     valuePaise: params.valuePaise,
     trialProduct: params.trialProduct,
     cohortName: params.cohortName,
+    takeControlTier: params.takeControlTier,
   });
 }
 
-export function trackCheckoutRegistrationOnce(userId: string): void {
+export function trackCheckoutRegistrationOnce(userId: string, takeControlTier?: 1 | 2): void {
   if (typeof window === 'undefined' || !userId.trim()) return;
   const key = `${REGISTRATION_TRACKED_PREFIX}${userId.trim()}`;
   if (sessionStorage.getItem(key)) return;
   sessionStorage.setItem(key, '1');
 
-  trackMetaCompleteRegistration({ eventID: `registration:${userId.trim()}` });
+  trackMetaCompleteRegistration({ eventID: `registration:${userId.trim()}`, takeControlTier });
 }

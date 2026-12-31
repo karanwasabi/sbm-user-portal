@@ -91,7 +91,7 @@ type OpenRazorpaySubscriptionOptions = {
   prefill?: RazorpayPrefill;
   pendingCheckout?: Pick<
     import('@/lib/payment-return').PendingCheckoutState,
-    'valuePaise' | 'cohortName' | 'pricingRegion' | 'trialProduct' | 'renewPlanKey'
+    'valuePaise' | 'cohortName' | 'pricingRegion' | 'trialProduct' | 'renewPlanKey' | 'takeControlTier'
   >;
   onSuccess: () => void;
   onDismiss?: () => void;
@@ -344,7 +344,7 @@ type OpenEnrollmentCheckoutOptions = {
   returnDestination?: string;
   pendingCheckout?: Pick<
     import('@/lib/payment-return').PendingCheckoutState,
-    'valuePaise' | 'cohortName' | 'pricingRegion' | 'trialProduct' | 'renewPlanKey'
+    'valuePaise' | 'cohortName' | 'pricingRegion' | 'trialProduct' | 'renewPlanKey' | 'takeControlTier'
   >;
   onSuccess: () => void;
   onDismiss?: () => void;
@@ -393,7 +393,7 @@ type OpenOrderCheckoutOptions = {
   prefill?: RazorpayPrefill;
   pendingCheckout?: Pick<
     import('@/lib/payment-return').PendingCheckoutState,
-    'valuePaise' | 'cohortName' | 'pricingRegion' | 'trialProduct' | 'renewPlanKey'
+    'valuePaise' | 'cohortName' | 'pricingRegion' | 'trialProduct' | 'renewPlanKey' | 'takeControlTier'
   >;
   onSuccess: () => void;
   onDismiss?: () => void;

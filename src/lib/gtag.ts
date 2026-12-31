@@ -1,3 +1,5 @@
+import { takeControlAnalyticsParams } from '@/lib/take-control-analytics';
+
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const PORTAL_APP_NAME = 'portal';
@@ -42,6 +44,7 @@ export type CheckoutItemParams = {
   promoCode?: string | null;
   trialProduct?: string;
   renewPlanKey?: string;
+  takeControlTier?: 1 | 2;
 };
 
 function checkoutEventParams({
@@ -51,6 +54,7 @@ function checkoutEventParams({
   promoCode,
   trialProduct,
   renewPlanKey,
+  takeControlTier,
 }: CheckoutItemParams) {
   const itemCategory = trialProduct ?? renewPlanKey ?? 'take-control';
   return {
@@ -61,6 +65,7 @@ function checkoutEventParams({
     coupon: promoCode || undefined,
     trial_product: trialProduct,
     renew_plan_key: renewPlanKey,
+    ...takeControlAnalyticsParams(takeControlTier),
     items: [
       {
         item_name: cohortName,
@@ -71,8 +76,8 @@ function checkoutEventParams({
   };
 }
 
-export function trackPortalSignUp(method: 'email_otp' | 'trial_enroll' = 'email_otp') {
-  trackPortalEvent('sign_up', { method });
+export function trackPortalSignUp(method: 'email_otp' | 'trial_enroll' = 'email_otp', takeControlTier?: 1 | 2) {
+  trackPortalEvent('sign_up', { method, ...takeControlAnalyticsParams(takeControlTier) });
 }
 
 export function trackPortalBeginCheckout(params: CheckoutItemParams) {

@@ -9,6 +9,7 @@ import { trackPortalEvent } from '@/lib/gtag';
 import { trackMetaCustom } from '@/lib/meta-pixel';
 import { captureUtmAttributionFromLocation } from '@/lib/utm-attribution';
 import { registerTrialPriceCopy, type RegisterTrialPriceCopy } from '@/lib/trial-early-bird';
+import { takeControlAnalyticsParams } from '@/lib/take-control-analytics';
 
 const optionCardClassName =
   'flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_30px_-18px_rgba(15,23,42,0.35)] sm:p-6';
@@ -20,9 +21,11 @@ export default function RegisterPage() {
     captureUtmAttributionFromLocation();
     trackPortalEvent('portal_register_options_viewed', {
       page_path: '/register',
+      ...takeControlAnalyticsParams(2),
     });
     trackMetaCustom('PortalRegisterOptionsViewed', {
       page_path: '/register',
+      ...takeControlAnalyticsParams(2),
     });
   }, []);
 
@@ -31,11 +34,13 @@ export default function RegisterPage() {
       page_path: '/register',
       selected_plan: 'trial_1m',
       destination_path: '/enroll/monthly',
+      ...takeControlAnalyticsParams(2),
     });
     trackMetaCustom('PortalRegisterOptionSelected', {
       page_path: '/register',
       selected_plan: 'trial_1m',
       destination_path: '/enroll/monthly',
+      ...takeControlAnalyticsParams(2),
     });
   };
 
@@ -44,11 +49,13 @@ export default function RegisterPage() {
       page_path: '/register',
       selected_plan: 'trial_3m',
       destination_path: '/enroll',
+      ...takeControlAnalyticsParams(2),
     });
     trackMetaCustom('PortalRegisterOptionSelected', {
       page_path: '/register',
       selected_plan: 'trial_3m',
       destination_path: '/enroll',
+      ...takeControlAnalyticsParams(2),
     });
   };
 

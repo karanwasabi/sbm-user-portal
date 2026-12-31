@@ -16,8 +16,14 @@ import { TextInput } from '@/components/ui/text-input';
 import { getCountryDialCode } from '@/lib/country-dial-codes';
 import { clearEnrollDraft, readEnrollDraft, saveEnrollDraft } from '@/lib/enroll-draft';
 import { trackCheckoutPurchaseOnce } from '@/lib/checkout-analytics';
-import { trackPortalBeginCheckout, trackPortalCheckoutAbandoned, trackPortalSignUp } from '@/lib/gtag';
-import { trackMetaBeginCheckout } from '@/lib/meta-pixel';
+import {
+  trackPortalBeginCheckout,
+  trackPortalCheckoutAbandoned,
+  trackPortalEvent,
+  trackPortalSignUp,
+} from '@/lib/gtag';
+import { trackMetaBeginCheckout, trackMetaCustom, trackMetaViewContent } from '@/lib/meta-pixel';
+import { takeControlAnalyticsParams } from '@/lib/take-control-analytics';
 import { combineWhatsapp, formatPhoneE164, parseWhatsapp } from '@/lib/phone-number';
 import { normalizePromoCode, normalizePromoCodeInput, promoCodeInputProps } from '@/lib/promo-code';
 import {
@@ -141,7 +147,18 @@ export function EnrollPageView({
 
   useEffect(() => {
     captureUtmAttributionFromLocation();
-  }, []);
+    const params = {
+      page_path: pathname,
+      trial_product: product,
+      ...takeControlAnalyticsParams(takeControlTier),
+    };
+    trackPortalEvent('portal_enroll_viewed', params);
+    trackMetaViewContent({
+      contentName: takeControlTier === 1 ? 'coach_guided' : 'coach_led',
+      takeControlTier,
+    });
+    trackMetaCustom('PortalEnrollViewed', params);
+  }, [pathname, product, takeControlTier]);
 
   useEffect(() => {
     if (lateNov16) {
@@ -336,18 +353,24 @@ export function EnrollPageView({
         ? await startLateNov16TrialCheckout({ ...startBody, access })
         : await startTrialCheckout(startBody);
 
-      const welcomeUrl = `/welcome/take-control?product=${encodeURIComponent(welcomeProductParam)}&session=${encodeURIComponent(start.checkout_session_id)}`;
+      const welcomeUrl = `/welcome/take-control?product=${encodeURIComponent(welcomeProductParam)}&session=${encodeURIComponent(start.checkout_session_id)}&tier=${takeControlTier}`;
       const pricingRegion = countryIso === 'IN' ? 'domestic' : 'international';
       const checkoutValuePaise = displayQuote?.total_paise ?? start.amount_paise;
-
-      trackPortalSignUp('trial_enroll');
-      trackPortalBeginCheckout({
+      const checkoutAnalytics = {
         valuePaise: checkoutValuePaise,
         cohortName: start.cohort_name,
         pricingRegion,
         trialProduct: product,
+        takeControlTier,
+      };
+
+      trackPortalSignUp('trial_enroll', takeControlTier);
+      trackPortalBeginCheckout(checkoutAnalytics);
+      trackMetaBeginCheckout({
+        valuePaise: checkoutValuePaise,
+        trialProduct: product,
+        takeControlTier,
       });
-      trackMetaBeginCheckout({ valuePaise: checkoutValuePaise });
 
       lastCheckoutRef.current = {
         sessionId: start.checkout_session_id,
@@ -363,6 +386,7 @@ export function EnrollPageView({
           cohortName: start.cohort_name,
           pricingRegion,
           trialProduct: product,
+          takeControlTier,
         });
         clearEnrollDraft();
         window.location.href = welcomeUrl;
@@ -382,6 +406,7 @@ export function EnrollPageView({
           cohortName: start.cohort_name,
           pricingRegion,
           trialProduct: product,
+          takeControlTier,
         },
         prefill: {
           name: `${firstName.trim()} ${lastName.trim()}`.trim(),
@@ -398,6 +423,7 @@ export function EnrollPageView({
               cohortName: checkout.cohortName,
               pricingRegion: checkout.pricingRegion,
               trialProduct: product,
+              takeControlTier,
             });
           }
           clearEnrollDraft();
@@ -411,6 +437,7 @@ export function EnrollPageView({
               cohortName: start.cohort_name,
               pricingRegion,
               trialProduct: product,
+              takeControlTier,
             });
           }
         },

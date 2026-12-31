@@ -15,6 +15,7 @@ export type PendingCheckoutState = {
   pricingRegion?: string;
   trialProduct?: string;
   renewPlanKey?: string;
+  takeControlTier?: 1 | 2;
 };
 
 export const PENDING_CHECKOUT_STORAGE_KEY = 'sbm_pending_checkout';
@@ -68,6 +69,7 @@ export function trialEnrollRetryPath(destination: string): string {
     const url = new URL(destination, 'http://local');
     const product = url.searchParams.get('product')?.trim();
     if (product === 'trial_1m') return '/enroll/monthly';
+    if (product === 'trial_3m' && url.searchParams.get('tier') === '1') return '/enroll/guided';
     if (product === 'trial_3m') return '/enroll';
   } catch {
     // Fall through to default enroll path.
