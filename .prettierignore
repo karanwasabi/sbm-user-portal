@@ -14,3 +14,6 @@ src/uniwind-types.d.ts
 
 # Generated from `src/theme/tokens.json`
 src/theme/generated/theme.css
+
+# Approved Take Control mockup dump
+public/take-control/mock

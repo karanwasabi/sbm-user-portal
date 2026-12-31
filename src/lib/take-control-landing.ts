@@ -14,7 +14,7 @@ export const TAKE_CONTROL_LANDING_FAQS: { question: string; answer: string }[] =
   {
     question: 'Is this one-on-one coaching?',
     answer:
-      'It’s a group program, so you’ll be part of a batch. Your coach still talks to you directly, one to one. Coach Guided includes weekly touch points. Coach Led is in touch every day. If something needs a deeper look, you can get on a call.',
+      'It’s a group program, so you’ll be part of a batch. But your coach talks to you directly, one to one, and reaches out to you every single day. If something needs a deeper look, you can get on a call.',
   },
   {
     question: 'What is the SBM Effort Score™?',
@@ -49,12 +49,12 @@ export const TAKE_CONTROL_LANDING_FAQS: { question: string; answer: string }[] =
   {
     question: 'How is this different from other programs?',
     answer:
-      'Lots of programs give you a coach and check-ins, so we won’t pretend that’s new. What you get here is all of it working together: a plan with no calorie counting, one score that shows your effort every day, a coach who follows up on that score, goals that change with your week, and a reset for when things slip. Coach Guided checks in weekly. Coach Led is in touch every day. Your part is to log every day.',
+      'Lots of programs give you a coach and check-ins, so we won’t pretend that’s new. What you get here is all of it working together: a plan with no calorie counting, one score that shows your effort every day, a coach who reaches out every single day to help you raise it, goals that change with your week, and a reset for when things slip. Your part is to log every day.',
   },
   {
     question: 'What does it cost?',
     answer:
-      'Take Control is a 3-month program. Take Control – Coach Guided is ₹13,500 for all 12 weeks (10% off ₹15,000), paid once. Take Control – Coach Led is ₹16,800 for all 12 weeks (20% off ₹21,000), or ₹6,000 a month. All prices exclusive of taxes.',
+      'Take Control is a 3-month program. Take Control – Coach Guided is ₹13,500 for all 12 weeks till 31 December (10% off ₹15,000), paid once. Take Control – Coach Led is ₹16,800 for all 12 weeks till 31 December (20% off ₹21,000), or ₹6,000 a month. All prices exclusive of taxes.',
   },
   {
     question: 'What happens after three months?',
