@@ -429,7 +429,8 @@ export function EnrollPageView({
             <SbmWordmark size="lg" showSubtitle={false} />
           </div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            Take Control – {planName}: <span className="text-brand">{enrollProgramLabel(product)}</span>
+            Take Control – {planName}
+            <span className="mt-1 block text-brand">{enrollProgramLabel(product)}</span>
           </h1>
         </div>
 

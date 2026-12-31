@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   TAKE_CONTROL_GUIDED_ENROLL_PATH,
+  TAKE_CONTROL_LANDING_FAQS,
   TAKE_CONTROL_LED_MONTHLY_ENROLL_PATH,
   TAKE_CONTROL_LED_ONCE_ENROLL_PATH,
   takeControlLedEnrollPath,
@@ -16,5 +17,18 @@ describe('take control landing enroll links', () => {
     expect(takeControlLedEnrollPath(true)).toBe(TAKE_CONTROL_LED_MONTHLY_ENROLL_PATH);
     expect(TAKE_CONTROL_LED_ONCE_ENROLL_PATH).toBe('/enroll?starts=2027-01-11');
     expect(TAKE_CONTROL_LED_MONTHLY_ENROLL_PATH).toBe('/enroll/monthly?starts=2027-01-11');
+  });
+
+  it('describes weekly Guided support and daily Led support', () => {
+    const coaching = TAKE_CONTROL_LANDING_FAQS.find((item) => item.question === 'Is this one-on-one coaching?');
+    const difference = TAKE_CONTROL_LANDING_FAQS.find(
+      (item) => item.question === 'How is this different from other programs?'
+    );
+    expect(coaching?.answer).toContain('Coach Guided includes weekly touch points');
+    expect(coaching?.answer).toContain('Coach Led is in touch every day');
+    expect(difference?.answer).toContain('Coach Guided checks in weekly');
+    expect(difference?.answer).toContain('Coach Led is in touch every day');
+    expect(coaching?.answer).not.toContain('reaches out to you every single day');
+    expect(difference?.answer).not.toContain('reaches out every single day');
   });
 });

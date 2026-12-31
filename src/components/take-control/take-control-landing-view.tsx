@@ -74,12 +74,14 @@ export function TakeControlLandingView() {
           </div>
         </div>
         <div className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_44px_rgba(88,56,208,0.12)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/take-control/8d5fac0ca8bc.jpg"
-            alt="Take Control coaching"
-            className="h-full w-full object-cover"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/take-control/6863c660e3f1.jpg" />
+            <img
+              src="/take-control/8d5fac0ca8bc.jpg"
+              alt="Raj Ganpath, Slow Burn Method coach"
+              className="h-auto w-full object-cover object-center"
+            />
+          </picture>
         </div>
       </section>
 
@@ -214,7 +216,7 @@ export function TakeControlLandingView() {
                 <p className="mt-2 text-sm font-semibold text-[#2E7D4F]">You save ₹1,500</p>
                 <Link
                   href={TAKE_CONTROL_GUIDED_ENROLL_PATH}
-                  className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-[#5838D0] text-sm font-semibold text-[#5838D0]"
+                  className="mt-4 inline-flex min-h-12 w-full scroll-mb-28 items-center justify-center rounded-full border border-[#5838D0] text-sm font-semibold text-[#5838D0]"
                 >
                   Join The January Batch
                 </Link>
@@ -306,7 +308,7 @@ export function TakeControlLandingView() {
                 )}
                 <Link
                   href={takeControlLedEnrollPath(ledMonthly)}
-                  className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#5838D0] text-sm font-semibold text-white"
+                  className="mt-4 inline-flex min-h-12 w-full scroll-mb-28 items-center justify-center rounded-full bg-[#5838D0] text-sm font-semibold text-white"
                 >
                   Join The January Batch
                 </Link>

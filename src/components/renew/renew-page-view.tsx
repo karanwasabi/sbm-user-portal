@@ -346,7 +346,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
     return () => {
       cancelled = true;
     };
-  }, [category, preview?.trial_products, preview?.take_control_tier, countryIso, email, toast]);
+  }, [category, preview?.trial_products, preview?.take_control_tier, returneeTier, countryIso, email, toast]);
 
   useEffect(() => {
     if (shouldClearPromoForPlan(selectedPlan)) {
@@ -381,7 +381,7 @@ export function RenewPageView({ countries, suggestedCountryIso, initialEmail }: 
         setQuotePending(false);
       }
     },
-    [category, countryIso]
+    [category, countryIso, email]
   );
 
   useEffect(() => {
